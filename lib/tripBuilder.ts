@@ -25,13 +25,13 @@ export function fallbackContent(slug: string, name: string, country: string): Ci
     slug,
     name,
     country,
-    epithet: '*Content coming soon* \u2014 for now, the basics.',
+    epithet: '*Content coming soon* — for now, the basics.',
     typical: { high: 20, low: 10 },
     rain: 'Moderate',
     humidity: 60,
-    daylight: '\u2014',
+    daylight: '—',
     dressCode: 'Check local norms',
-    lede: `We haven't written the full ${name} dossier yet. Weather and climate estimates are generic until we do. *Kyoto is fully authored as a reference* \u2014 others will follow.`,
+    lede: `We haven't written the full ${name} dossier yet. Weather and climate estimates are generic until we do. *Kyoto is fully authored as a reference* — others will follow.`,
     forecast: [
       { dayOfWeek: 'DAY 1', date: '', high: 20, low: 10, condition: 'partial' },
       { dayOfWeek: 'DAY 2', date: '', high: 21, low: 11, condition: 'partial' },
@@ -64,7 +64,7 @@ export function fallbackContent(slug: string, name: string, country: string): Ci
       note: 'Generic capsule math. Real per-city optimization when authored.',
     },
     capsuleHero: {
-      caption: 'A baseline capsule \u2014 adjust to the climate.',
+      caption: 'A baseline capsule — adjust to the climate.',
       legend: [
         { label: 'Outer layer', role: 'outer', color: '#5C4632' },
         { label: 'Mid layer', role: 'mid', color: '#8B7355' },
@@ -114,7 +114,7 @@ export function resolveCityPage(
     startDate: stop.startDate,
     endDate: stop.endDate,
     rangeLabel,
-    arriving: `${rangeLabel} \u00b7 ${nights} night${nights === 1 ? '' : 's'}`,
+    arriving: `${rangeLabel} · ${nights} night${nights === 1 ? '' : 's'}`,
     content,
     nextStop: nextCatalog ? { name: nextCatalog.name, slug: nextCatalog.slug } : null,
   };
@@ -131,18 +131,18 @@ export function defaultTripName(trip: UserTrip): string {
     return c?.country === first.country;
   });
   if (allSameCountry) return `${first.country} Saga`;
-  return `${first.country} \u2192 beyond`;
+  return `${first.country} → beyond`;
 }
 
 export function formatDateRange(start: string, end: string): string {
-  if (!start || !end) return '\u2014';
+  if (!start || !end) return '—';
   const s = new Date(start + 'T00:00:00');
   const e = new Date(end + 'T00:00:00');
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   if (s.getMonth() === e.getMonth()) {
-    return `${s.getDate()} \u2014 ${e.getDate()} ${months[e.getMonth()]}`;
+    return `${s.getDate()} — ${e.getDate()} ${months[e.getMonth()]}`;
   }
-  return `${s.getDate()} ${months[s.getMonth()]} \u2014 ${e.getDate()} ${months[e.getMonth()]}`;
+  return `${s.getDate()} ${months[s.getMonth()]} — ${e.getDate()} ${months[e.getMonth()]}`;
 }
 
 export function countNights(start: string, end: string): number {

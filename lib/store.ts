@@ -21,7 +21,6 @@ export type StyleDNA =
   | 'denim'
   | 'smart'
   | 'sporty'
-  | 'formal'
   | 'streetwear'
   | 'feminine'
   | 'muslim'

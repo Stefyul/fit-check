@@ -35,7 +35,7 @@ export const CATALOG_CITIES: CatalogCity[] = [
   { slug: 'delhi', name: 'Delhi', country: 'India', authored: false },
   // MENA
   { slug: 'dubai', name: 'Dubai', country: 'UAE', authored: false },
-  { slug: 'istanbul', name: 'Istanbul', country: 'T\u00fcrkiye', authored: false },
+  { slug: 'istanbul', name: 'Istanbul', country: 'Türkiye', authored: false },
   { slug: 'marrakech', name: 'Marrakech', country: 'Morocco', authored: false },
   { slug: 'cairo', name: 'Cairo', country: 'Egypt', authored: false },
   // EUROPE

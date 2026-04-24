@@ -66,12 +66,6 @@ export const STYLE_OPTIONS: {
     gradient: 'linear-gradient(135deg, #6B8E6B 0%, #2E4F8B 100%)',
   },
   {
-    id: 'formal',
-    label: 'Formal',
-    desc: 'Trousers, shirts, oxfords or heels',
-    gradient: 'linear-gradient(135deg, #1A1A1A 0%, #4A4A48 100%)',
-  },
-  {
     id: 'streetwear',
     label: 'Streetwear',
     desc: 'Graphic tees, cargo, statement sneakers',
@@ -162,9 +156,9 @@ export const MODESTY_LABELS = [
 ];
 
 export const MODESTY_DESCRIPTIONS = [
-  'Tanks, shorts, skin-out whenever it\u2019s warm enough.',
-  'Light layers \u2014 sleeveless is fine, some skin welcome.',
-  'A mix \u2014 sleeveless when it\u2019s hot, cover up when the setting asks for it.',
-  'Generally covered \u2014 long sleeves, trousers, skirts past the knee.',
-  'Fully modest \u2014 hijab / full coverage as a constant.',
+  'Tanks, shorts, skin-out whenever it’s warm enough.',
+  'Light layers — sleeveless is fine, some skin welcome.',
+  'A mix — sleeveless when it’s hot, cover up when the setting asks for it.',
+  'Generally covered — long sleeves, trousers, skirts past the knee.',
+  'Fully modest — hijab / full coverage as a constant.',
 ];

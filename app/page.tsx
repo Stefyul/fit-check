@@ -21,7 +21,7 @@ export default function HomePage() {
       <section className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center md:px-10">
         <div className="mono-label-sm mb-5 text-maroon">A PRE-TRIP STYLE DOSSIER</div>
         <h1 className="font-display text-[88px] leading-[0.88] tracking-[-0.03em] md:text-[128px]">
-          fit<span className="font-normal italic text-maroon">/</span>check
+          fit<span className="inline-block px-[0.08em] font-normal italic text-maroon">/</span>check
         </h1>
         <p className="editorial mt-5 max-w-[420px] text-[20px] italic leading-snug text-ink/70 md:text-[24px]">
           Check the fit. Drip the trip.

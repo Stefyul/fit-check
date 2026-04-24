@@ -23,6 +23,8 @@
     color: #8b3a3a;
     font-style: italic;
     font-weight: 400;
+    display: inline-block;
+    padding: 0 0.08em;
   }
 
   /* DM Mono labels — the all-caps editorial tags used throughout */

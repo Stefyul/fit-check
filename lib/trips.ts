@@ -83,9 +83,9 @@ const kyoto: CityContent = {
   typical: { high: 17, low: 11 },
   rain: 'Low',
   humidity: 55,
-  daylight: '6:25 \u2014 16:50',
+  daylight: '6:25 — 16:50',
   dressCode: 'Modest at temples',
-  lede: "Kyoto doesn't announce itself. It lets you find it \u2014 in a wooden alley in Gion, halfway up the steps to Fushimi Inari, across the raked gravel of Ry\u014dan-ji. Pack things that *move quietly*. The city is already perfectly composed.",
+  lede: "Kyoto doesn’t announce itself. It lets you find it — in a wooden alley in Gion, halfway up the steps to Fushimi Inari, across the raked gravel of Ryōan-ji. Pack things that *move quietly*. The city is already perfectly composed.",
   forecast: [
     { dayOfWeek: 'FRI', date: '2026-11-14', high: 16, low: 9, condition: 'sun' },
     { dayOfWeek: 'SAT', date: '2026-11-15', high: 17, low: 10, condition: 'partial' },
@@ -95,28 +95,28 @@ const kyoto: CityContent = {
   ],
   alerts: [
     {
-      day: 'SUN \u00b7 16',
+      day: 'SUN · 16',
       tone: 'rain',
-      text: '*Pack a compact umbrella* \u2014 rain forecast most of the day. A water-resistant coat wouldn\u2019t hurt either.',
+      text: '*Pack a compact umbrella* — rain forecast most of the day. A water-resistant coat wouldn’t hurt either.',
     },
     {
-      day: 'MON \u00b7 17',
+      day: 'MON · 17',
       tone: 'cold',
-      text: '*Coldest day of the trip.* Add the merino base layer \u2014 7\u00b0 at sunrise is real cold in a wool cardigan alone.',
+      text: '*Coldest day of the trip.* Add the merino base layer — 7° at sunrise is real cold in a wool cardigan alone.',
     },
     {
       day: 'EVERY DAY',
       tone: 'info',
-      text: 'Sun sets at *16:50* \u2014 temperature drops 5\u00b0 within an hour. Always carry the cardigan.',
+      text: 'Sun sets at *16:50* — temperature drops 5° within an hour. Always carry the cardigan.',
     },
     {
-      day: 'FRI \u00b7 TUE',
+      day: 'FRI · TUE',
       tone: 'sun',
-      text: 'Bright, low autumn sun \u2014 *sunglasses matter*. Momiji season photos will thank you.',
+      text: 'Bright, low autumn sun — *sunglasses matter*. Momiji season photos will thank you.',
     },
   ],
   wearIntro:
-    'Trousers that break at the ankle. A wool cardigan you can peel off in a warm cafe and slip back on at the temple gate. *Leather loafers for temple stones, a silk scarf for train cold.* The city dresses in earth tones \u2014 terracotta, moss, umber \u2014 so lean that direction.',
+    'Trousers that break at the ankle. A wool cardigan you can peel off in a warm cafe and slip back on at the temple gate. *Leather loafers for temple stones, a silk scarf for train cold.* The city dresses in earth tones — terracotta, moss, umber — so lean that direction.',
   outfits: [
     {
       name: 'Temple day',
@@ -135,20 +135,20 @@ const kyoto: CityContent = {
     },
   ],
   moodboardNote:
-    'Momiji season. The city wears terracotta, ochre, and rust \u2014 your palette should answer in kind.',
+    'Momiji season. The city wears terracotta, ochre, and rust — your palette should answer in kind.',
   moodboard: [
     { caption: 'Fushimi Inari, autumn gold', gradient: 'linear-gradient(135deg, #E89A2B 0%, #C4633A 50%, #8B2A2A 100%)' },
     { caption: 'Tofuku-ji maple canopy', gradient: 'linear-gradient(150deg, #D9A84F 0%, #8B4A23 60%, #3D2817 100%)' },
     { caption: 'Tea house warmth after dusk', gradient: 'linear-gradient(135deg, #F0D5CF 0%, #D4A58E 50%, #8B6A52 100%)' },
     { caption: 'Gion lanterns, November chill', gradient: 'linear-gradient(160deg, #3D2817 0%, #5C3820 50%, #8B4A23 100%)' },
-    { caption: 'Ry\u014dan-ji, raked gravel', gradient: 'linear-gradient(145deg, #C9BAA2 0%, #8B7355 50%, #5C4632 100%)' },
-    { caption: 'Momiji at peak \u2014 late Nov', gradient: 'linear-gradient(135deg, #E89A2B 0%, #8B2A2A 50%, #3D2817 100%)' },
+    { caption: 'Ryōan-ji, raked gravel', gradient: 'linear-gradient(145deg, #C9BAA2 0%, #8B7355 50%, #5C4632 100%)' },
+    { caption: 'Momiji at peak — late Nov', gradient: 'linear-gradient(135deg, #E89A2B 0%, #8B2A2A 50%, #3D2817 100%)' },
   ],
   rules: [
     { text: '*Shoes off at temples.* Slip-ons are a kindness to yourself. Clean socks are a kindness to everyone else.' },
-    { text: 'Cover shoulders at shrines \u2014 a scarf draped over a sleeveless top does the job.' },
+    { text: 'Cover shoulders at shrines — a scarf draped over a sleeveless top does the job.' },
     { text: 'Photography restricted in some temple halls. Look for the *no-camera* pictogram near entrances.' },
-    { text: 'Gion\u2019s geiko district has a *no-photography* rule on private streets. Obey it. Fines are real.' },
+    { text: 'Gion’s geiko district has a *no-photography* rule on private streets. Obey it. Fines are real.' },
     { text: 'Voices drop in residential alleys. The quiet is a feature, not a bug.' },
   ],
   capsuleMath: {
@@ -218,7 +218,7 @@ const fukuoka = stub(kyoto, {
   slug: 'fukuoka',
   name: 'Fukuoka',
   country: 'Japan',
-  epithet: 'the south\u2019s mild secret \u2014 pork broth and ocean air.',
+  epithet: 'the south’s mild secret — pork broth and ocean air.',
   typical: { high: 18, low: 12 },
   dressCode: 'Casual, breathable',
 });

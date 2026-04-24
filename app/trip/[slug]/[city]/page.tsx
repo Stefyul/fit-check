@@ -32,7 +32,7 @@ export default function CityPage({
   if (data === 'loading') {
     return (
       <main className="flex min-h-screen items-center justify-center bg-cream text-ink">
-        <div className="mono-label-sm text-ink/50">LOADING\u2026</div>
+        <div className="mono-label-sm text-ink/50">LOADING…</div>
       </main>
     );
   }
@@ -63,7 +63,7 @@ export default function CityPage({
           {c.epithet.includes('*') ? <EditorialText text={c.epithet} emClassName="italic text-maroon" /> : c.epithet}
         </p>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/20 pt-4">
-          <HeroStat label="TYPICAL" value={`${c.typical.low}\u00b0 \u2013 ${c.typical.high}\u00b0C`} />
+          <HeroStat label="TYPICAL" value={`${c.typical.low}° – ${c.typical.high}°C`} />
           <HeroStat label="RAIN" value={c.rain} />
           <HeroStat label="HUMIDITY" value={`${c.humidity}%`} />
           <HeroStat label="DAYLIGHT" value={c.daylight} />
@@ -72,14 +72,14 @@ export default function CityPage({
       </section>
 
       {/* 01 LEDE */}
-      <Section label="01 \u2014 THE LEDE">
+      <Section label="01 — THE LEDE">
         <p className="editorial max-w-[560px] text-[21px] leading-[1.45]">
           <EditorialText text={c.lede} emClassName="text-maroon italic" />
         </p>
       </Section>
 
       {/* 02 FORECAST */}
-      <Section label="02 \u2014 THE WEEK YOU'RE THERE">
+      <Section label="02 — THE WEEK YOU'RE THERE">
         <div className="mb-6 grid grid-cols-5 gap-1.5">
           {c.forecast.map((d, i) => (
             <div
@@ -128,7 +128,7 @@ export default function CityPage({
       </Section>
 
       {/* 03 WHAT TO WEAR */}
-      <Section label="03 \u2014 WHAT TO WEAR">
+      <Section label="03 — WHAT TO WEAR">
         <p className="editorial mb-7 max-w-[560px] text-[19px] leading-[1.55]">
           <EditorialText text={c.wearIntro} emClassName="italic text-maroon" />
         </p>
@@ -142,7 +142,7 @@ export default function CityPage({
               <div className="p-3.5">
                 <div className="editorial text-[15px] italic leading-tight">{o.name}</div>
                 <p className="mt-1 text-[11px] leading-snug text-ink/62">{o.desc}</p>
-                <div className="mono-label-sm mt-2 text-ink/40">PLACEHOLDER \u00b7 UNSPLASH</div>
+                <div className="mono-label-sm mt-2 text-ink/40">PLACEHOLDER · UNSPLASH</div>
               </div>
             </div>
           ))}
@@ -150,7 +150,7 @@ export default function CityPage({
       </Section>
 
       {/* 04 MOODBOARD */}
-      <Section label="04 \u2014 THE MOODBOARD">
+      <Section label="04 — THE MOODBOARD">
         <h2 className="font-display text-display-sm mb-2">
           {data.cityName}, the mood.
         </h2>
@@ -169,7 +169,7 @@ export default function CityPage({
       </Section>
 
       {/* 05 QUIET RULES */}
-      <Section label="05 \u2014 QUIET RULES">
+      <Section label="05 — QUIET RULES">
         <h2 className="font-display text-display-sm mb-6">How not to disturb it.</h2>
         <div className="flex flex-col gap-4 max-w-[560px]">
           {c.rules.map((r, i) => (
@@ -186,14 +186,14 @@ export default function CityPage({
       </Section>
 
       {/* 06 CAPSULE */}
-      <Section label={`06 \u2014 YOUR ${data.cityName.toUpperCase()} CAPSULE`}>
+      <Section label={`06 — YOUR ${data.cityName.toUpperCase()} CAPSULE`}>
         <h2 className="font-display text-display-sm mb-6">How it all comes together.</h2>
 
         {/* Hero */}
         <div className="mb-7 grid grid-cols-1 gap-6 rounded-[12px] border border-ink/10 bg-cream-warm p-6 sm:grid-cols-2">
           <div className="relative aspect-[3/4] overflow-hidden rounded-[10px] bg-cream-deep">
             <div className="absolute left-2.5 top-2.5 z-10 rounded bg-cream-warm/90 px-2 py-1 text-[9px] tracking-[0.1em] text-ink/40 font-mono">
-              PLACEHOLDER \u00b7 FLAT-LAY
+              PLACEHOLDER · FLAT-LAY
             </div>
             <CapsuleHeroArt legend={c.capsuleHero.legend} />
           </div>
@@ -256,7 +256,7 @@ export default function CityPage({
         <section className="flex flex-col gap-4 bg-coffee px-8 py-8 text-cream sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mono-label-sm text-blush">
-              NEXT STOP \u00b7 STOP {String(data.stopNumber + 1).padStart(2, '0')} /{' '}
+              NEXT STOP · STOP {String(data.stopNumber + 1).padStart(2, '0')} /{' '}
               {String(data.totalStops).padStart(2, '0')}
             </div>
             <div className="font-display mt-1.5 text-[38px] font-bold tracking-[-0.02em]">
@@ -276,7 +276,7 @@ export default function CityPage({
             You&apos;re packed.
           </div>
           <p className="editorial mt-2 max-w-[520px] text-[17px] italic leading-[1.45] text-cream/80">
-            That&apos;s the full dossier. Safe travels \u2014 and come back when it&apos;s time for the next
+            That&apos;s the full dossier. Safe travels — and come back when it&apos;s time for the next
             one.
           </p>
           <Link href="/" className="btn-pill-cream mt-5">

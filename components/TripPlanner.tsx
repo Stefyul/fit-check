@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Wordmark } from '@/components/Wordmark';
-import { CATALOG_CITIES } from '@/lib/catalog';
+import { CATALOG_CITIES, type CatalogCity } from '@/lib/catalog';
 import { countNights } from '@/lib/tripBuilder';
 import { useStore, type TripStop } from '@/lib/store';
 
@@ -16,6 +16,138 @@ function genId() {
   return 'trip-' + Math.random().toString(36).slice(2, 9) + '-' + Date.now().toString(36);
 }
 
+// Add a day to an ISO date string (yyyy-mm-dd) — used for the min depart date
+function addDays(iso: string, days: number): string {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+// ============================================================
+// Searchable city picker
+// Opens a dropdown with a search input on top. Filters live as you type.
+// ============================================================
+function CityPicker({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (slug: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const selected: CatalogCity | undefined = CATALOG_CITIES.find((c) => c.slug === value);
+
+  // Close on outside click
+  useEffect(() => {
+    if (!open) return;
+    function handler(e: MouseEvent) {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setQuery('');
+      }
+    }
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [open]);
+
+  // Focus the search input when opening
+  useEffect(() => {
+    if (open && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [open]);
+
+  const filtered = CATALOG_CITIES.filter((c) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      c.country.toLowerCase().includes(q) ||
+      c.slug.toLowerCase().includes(q)
+    );
+  });
+
+  return (
+    <div ref={wrapRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between gap-2 rounded-md border border-ink/15 bg-cream px-3 py-2.5 text-left text-[13px] text-ink transition-colors hover:border-ink/40 focus:border-maroon focus:outline-none"
+      >
+        <span className={selected ? 'text-ink' : 'text-ink/50'}>
+          {selected ? (
+            <>
+              {selected.name} <span className="text-ink/50">&middot; {selected.country}</span>
+              {!selected.authored && (
+                <span className="ml-1 text-[11px] italic text-maroon/70">
+                  &mdash; coming soon
+                </span>
+              )}
+            </>
+          ) : (
+            'Select a city…'
+          )}
+        </span>
+        <span className="text-ink/40" aria-hidden>
+          {open ? '▴' : '▾'}
+        </span>
+      </button>
+
+      {open && (
+        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-30 rounded-md border border-ink/15 bg-cream-warm shadow-lg">
+          <div className="border-b border-ink/10 p-2">
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search 46 cities…"
+              className="w-full rounded bg-cream px-3 py-2 text-[13px] text-ink outline-none placeholder:text-ink/40 focus:ring-1 focus:ring-maroon"
+            />
+          </div>
+          <div className="max-h-[260px] overflow-y-auto py-1">
+            {filtered.length === 0 && (
+              <div className="px-3 py-4 text-center text-[12px] italic text-ink/50">
+                No cities match &ldquo;{query}&rdquo;.
+              </div>
+            )}
+            {filtered.map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                onClick={() => {
+                  onChange(c.slug);
+                  setOpen(false);
+                  setQuery('');
+                }}
+                className={`flex w-full items-baseline justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors hover:bg-blush ${
+                  c.slug === value ? 'bg-blush' : ''
+                }`}
+              >
+                <span>
+                  <span className="text-ink">{c.name}</span>{' '}
+                  <span className="text-ink/50">&middot; {c.country}</span>
+                </span>
+                {!c.authored && (
+                  <span className="mono-label-sm text-ink/40">SOON</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
+// Main planner
+// ============================================================
 export function TripPlanner() {
   const router = useRouter();
   const { saveTrip } = useStore();
@@ -25,6 +157,22 @@ export function TripPlanner() {
   const updateStop = (i: number, patch: Partial<TripStop>) => {
     setStops((prev) => prev.map((s, idx) => (idx === i ? { ...s, ...patch } : s)));
   };
+
+  // When arrive date is set and there's no depart date yet, preset depart to arrive+1
+  const handleArriveChange = (i: number, startDate: string) => {
+    setStops((prev) =>
+      prev.map((s, idx) => {
+        if (idx !== i) return s;
+        const next: TripStop = { ...s, startDate };
+        // If depart is empty or before new arrive, bump it to arrive + 1
+        if (!s.endDate || (startDate && s.endDate < addDays(startDate, 1))) {
+          next.endDate = addDays(startDate, 1);
+        }
+        return next;
+      })
+    );
+  };
+
   const addStop = () => setStops((prev) => [...prev, emptyStop()]);
   const removeStop = (i: number) =>
     setStops((prev) => (prev.length > 1 ? prev.filter((_, idx) => idx !== i) : prev));
@@ -90,6 +238,7 @@ export function TripPlanner() {
           <div className="flex flex-col gap-2.5">
             {stops.map((stop, i) => {
               const n = countNights(stop.startDate, stop.endDate);
+              const minDepart = stop.startDate ? addDays(stop.startDate, 1) : undefined;
               return (
                 <div
                   key={i}
@@ -112,26 +261,17 @@ export function TripPlanner() {
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[1.4fr_1fr_1fr]">
                     <div>
                       <label className="mono-label-sm mb-1 block text-ink/55">CITY</label>
-                      <select
+                      <CityPicker
                         value={stop.citySlug}
-                        onChange={(e) => updateStop(i, { citySlug: e.target.value })}
-                        className="w-full rounded-md border border-ink/15 bg-cream px-3 py-2.5 text-[13px] text-ink outline-none focus:border-maroon"
-                      >
-                        <option value="">Select a city...</option>
-                        {CATALOG_CITIES.map((c) => (
-                          <option key={c.slug} value={c.slug}>
-                            {c.name} &middot; {c.country}
-                            {c.authored ? '' : ' \u2014 coming soon'}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(slug) => updateStop(i, { citySlug: slug })}
+                      />
                     </div>
                     <div>
                       <label className="mono-label-sm mb-1 block text-ink/55">ARRIVE</label>
                       <input
                         type="date"
                         value={stop.startDate}
-                        onChange={(e) => updateStop(i, { startDate: e.target.value })}
+                        onChange={(e) => handleArriveChange(i, e.target.value)}
                         className="w-full rounded-md border border-ink/15 bg-cream px-3 py-2.5 text-[13px] text-ink outline-none focus:border-maroon"
                       />
                     </div>
@@ -140,6 +280,7 @@ export function TripPlanner() {
                       <input
                         type="date"
                         value={stop.endDate}
+                        min={minDepart}
                         onChange={(e) => updateStop(i, { endDate: e.target.value })}
                         className="w-full rounded-md border border-ink/15 bg-cream px-3 py-2.5 text-[13px] text-ink outline-none focus:border-maroon"
                       />
