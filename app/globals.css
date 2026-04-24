@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* Wordmark — used in nav, footer, and landing hero */
+  .wordmark {
+    font-family: var(--font-playfair), serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .wordmark-slash {
+    color: #8b3a3a;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* DM Mono labels — the all-caps editorial tags used throughout */
+  .mono-label {
+    font-family: var(--font-dm-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .mono-label-sm {
+    font-family: var(--font-dm-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Editorial italic — the voice of Fit Check */
+  .editorial {
+    font-family: var(--font-instrument), serif;
+    font-style: italic;
+  }
+
+  /* Pill button — the maroon "continue" CTA */
+  .btn-pill {
+    @apply inline-flex items-center gap-2 rounded-pill bg-maroon px-6 py-3 font-medium text-cream transition-colors;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  .btn-pill:hover:not(:disabled) {
+    @apply bg-maroon-deep;
+  }
+  .btn-pill:disabled {
+    background-color: rgba(61, 40, 23, 0.18);
+    color: rgba(61, 40, 23, 0.4);
+    cursor: not-allowed;
+  }
+
+  .btn-pill-cream {
+    @apply inline-flex items-center gap-2 rounded-pill bg-cream px-6 py-3 font-medium text-ink transition-colors;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  .btn-pill-cream:hover {
+    background-color: #fbf6ee;
+  }
+
+  .btn-arrow {
+    font-family: var(--font-playfair), serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 15px;
+  }
+}
